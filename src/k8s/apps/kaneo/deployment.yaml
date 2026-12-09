@@ -59,6 +59,8 @@ spec:
             - secretRef:
                 name: kaneo
           env:
+            - name: DISABLE_WORKSPACE_CREATION
+              value: "true"
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
