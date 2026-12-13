@@ -13,3 +13,9 @@
 - op: replace
   path: /spec/backup/labelSelectors/0/matchLabels/backup.k8up.io~1app
   value: methodconf
+- op: replace
+  path: /spec/check/schedule
+  value: "0 9 * * 4"
+- op: replace
+  path: /spec/prune/schedule
+  value: "0 10 * * 3"
