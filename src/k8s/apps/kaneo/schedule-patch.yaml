@@ -9,3 +9,9 @@
   value: sgfdevs-on-prem-k3s-backups/kaneo
 - op: remove
   path: /spec/backup
+- op: replace
+  path: /spec/check/schedule
+  value: '30 11 * * 0'
+- op: replace
+  path: /spec/prune/schedule
+  value: '30 11 * * 6'
