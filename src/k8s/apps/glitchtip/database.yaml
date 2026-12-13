@@ -27,7 +27,7 @@ spec:
     synchronous:
       method: any
       number: 1
-      dataDurability: required
+      dataDurability: preferred
   monitoring:
     enablePodMonitor: true
   resources:
