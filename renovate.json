@@ -1,0 +1,402 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "automerge": false,
+  "prConcurrentLimit": 10,
+  "argocd": {
+    "managerFilePatterns": [
+      "/^src\\/k8s\\/.*\\.ya?ml$/"
+    ]
+  },
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^src\\/k8s\\/.*\\.ya?ml$/"
+    ]
+  },
+  "enabledManagers": [
+    "argocd",
+    "kubernetes",
+    "kustomize",
+    "helm-values",
+    "custom.regex"
+  ],
+  "includePaths": [
+    "src/k8s/**"
+  ],
+  "helm-values": {
+    "managerFilePatterns": [
+      "/^src\\/k8s\\/platform\\/openbao\\/bootstrap-values\\.yaml$/"
+    ]
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*(?:imageName|baseImage):[ \\t]*[\"']?(?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[A-Za-z0-9_.-]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+        "path:[ \\t]+[^\\r\\n]+/image\\r?\\n[ \\t]*value:[ \\t]*[\"']?(?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[A-Za-z0-9_.-]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/dex\\.yaml$/"
+      ],
+      "matchStrings": [
+        "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/dexidp/dex",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/bootstrap/operators/base/k8up.yaml"
+      ],
+      "matchStrings": [
+        "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/k8up-io/k8up",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/bootstrap/operators/base/seaweedfs-operator.yaml"
+      ],
+      "matchStrings": [
+        "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "chrislusf/seaweedfs-operator",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/bootstrap/operators/dependent/otel-operator.yaml"
+      ],
+      "matchStrings": [
+        "manager:\\r?\\n[ \\t]+image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/open-telemetry/opentelemetry-operator/opentelemetry-operator",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/platform/oauth2-proxy.yaml"
+      ],
+      "matchStrings": [
+        "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "quay.io/oauth2-proxy/oauth2-proxy",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/platform/openbao/values.yaml"
+      ],
+      "matchStrings": [
+        "server:\\r?\\n[ \\t]+image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "quay.io/openbao/openbao",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/platform/loki.yaml"
+      ],
+      "matchStrings": [
+        "loki:\\r?\\n[ \\t]+image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "grafana/loki",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "src/k8s/platform/loki.yaml"
+      ],
+      "matchStrings": [
+        "lokiCanary:\\r?\\n[ \\t]+image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "grafana/loki-canary",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/configuration\\/traefik\\/traefik-helmchartconfig\\.yaml$/"
+      ],
+      "matchStrings": [
+        "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "rancher/mirrored-library-traefik",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/tempo\\.yaml$/"
+      ],
+      "matchStrings": [
+        "tempo:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "grafana/tempo",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/zitadel\\/values\\.yaml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)image:\\r?\\n  tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/zitadel/zitadel",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/zitadel\\/values\\.yaml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)login:\\r?\\n  image:\\r?\\n    tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/zitadel/zitadel-login",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "https://raw\\.githubusercontent\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/(?<currentValue>v?\\d[^/\\s]*)/"
+      ],
+      "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/configuration\\/traefik\\/traefik-helmchartconfig\\.yaml$/"
+      ],
+      "matchStrings": [
+        "moduleName:[ \\t]*github\\.com/(?<depName>[^\\s]+)\\r?\\n[ \\t]*version:[ \\t]*(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^src\\/k8s\\/platform\\/headlamp\\.yaml$/"
+      ],
+      "matchStrings": [
+        "source:[ \\t]*https://artifacthub\\.io/packages/headlamp/headlamp-plugins/headlamp_cert-manager\\r?\\n[ \\t]*version:[ \\t]*(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "headlamp-k8s/plugins",
+      "extractVersionTemplate": "^cert-manager-(?<version>.*)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Default to individual updates unless a rule below groups them.",
+      "matchPackageNames": [
+        "*"
+      ],
+      "groupName": null
+    },
+    {
+      "matchDepNames": [
+        "cert-manager",
+        "external-secrets",
+        "reloader",
+        "headlamp",
+        "headlamp-k8s/plugins"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "low-risk infrastructure"
+    },
+    {
+      "matchDepNames": [
+        "rancher/mirrored-library-traefik",
+        "tailscale/tailscale",
+        "cloudflare/cloudflared",
+        "maxlerebourg/crowdsec-bouncer-traefik-plugin"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "ingress"
+    },
+    {
+      "matchFileNames": [
+        "src/k8s/bootstrap/operators/base/prometheus-operator-crds.yaml",
+        "src/k8s/bootstrap/operators/dependent/otel-operator.yaml",
+        "src/k8s/platform/{alloy,grafana-infra,kube-prometheus-stack,loki,otel-collector,prometheus-pushgateway,tempo,thanos}.yaml",
+        "src/k8s/platform/observability/**",
+        "src/k8s/platform/services/grafana-infra/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "observability"
+    },
+    {
+      "description": "Group routine app changes by the directory under src/k8s/apps, including overlays.",
+      "matchFileNames": [
+        "src/k8s/apps/*/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "app {{lookup (split packageFile '/') 3}}"
+    },
+    {
+      "description": "Update each shared database or backup image independently across all consumers.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/cloudnative-pg/postgresql",
+        "ghcr.io/k8up-io/k8up"
+      ],
+      "groupName": null
+    },
+    {
+      "matchDepNames": [
+        "zitadel",
+        "ghcr.io/zitadel/zitadel",
+        "ghcr.io/zitadel/zitadel-login"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "ZITADEL"
+    },
+    {
+      "matchDepNames": [
+        "seaweedfs-operator",
+        "chrislusf/seaweedfs",
+        "chrislusf/seaweedfs-operator"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "SeaweedFS"
+    },
+    {
+      "matchDepNames": [
+        "openbao",
+        "quay.io/openbao/openbao"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "OpenBao"
+    },
+    {
+      "matchDepNames": [
+        "dex",
+        "ghcr.io/dexidp/dex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "Dex"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchPackageNames": [
+        "tempo",
+        "grafana/tempo"
+      ],
+      "groupName": "Tempo major upgrades"
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/zitadel/zitadel",
+        "ghcr.io/zitadel/zitadel-login"
+      ],
+      "groupName": "ZITADEL major upgrades"
+    },
+    {
+      "matchPackageNames": [
+        "psmdb-operator",
+        "psmdb-operator-crds"
+      ],
+      "groupName": "Percona MongoDB operator"
+    },
+    {
+      "matchPackageNames": [
+        "kubeblocks",
+        "https://github.com/apecloud/kubeblocks.git"
+      ],
+      "groupName": "KubeBlocks operator"
+    },
+    {
+      "description": "Leave first-party application releases to deployment automation and maintainers.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/sgfdevs/**",
+        "ghcr.io/open-sgf/**"
+      ],
+      "enabled": false
+    }
+  ]
+}
