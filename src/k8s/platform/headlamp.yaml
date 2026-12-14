@@ -50,7 +50,7 @@ spec:
             enabled: false
           pluginsManager:
             enabled: true
-            baseImage: node:26.13.0
+            baseImage: node:26.15.0
             configContent: |
               plugins:
                 - name: cert-manager
