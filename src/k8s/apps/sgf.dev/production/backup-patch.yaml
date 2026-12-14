@@ -25,7 +25,7 @@
   value: sgf-dev-backup
 - op: replace
   path: /spec/pod/spec/containers/0/image
-  value: alpine:3.24.3
+  value: alpine:3.25.0
 - op: add
   path: /spec/pod/spec/affinity
   value:
