@@ -25,7 +25,7 @@ spec:
             template: wait
     - name: ensure-idle
       container:
-        image: alpine/k8s:1.37.1
+        image: alpine/k8s:1.37.4
         command: [sh, -ec]
         args:
           - |
@@ -76,7 +76,7 @@ spec:
                   key: account-key
     - name: wait
       container:
-        image: alpine/k8s:1.37.1
+        image: alpine/k8s:1.37.4
         command: [sh, -ec]
         args:
           - |

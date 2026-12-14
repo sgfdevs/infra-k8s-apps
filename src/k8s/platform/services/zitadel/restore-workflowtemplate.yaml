@@ -42,7 +42,7 @@ spec:
             template: restore-database
     - name: prepare
       container:
-        image: alpine/k8s:1.37.1
+        image: alpine/k8s:1.37.4
         command: [/scripts/prepare-restore.sh]
         env:
           - name: SNAPSHOT_ID
@@ -107,7 +107,7 @@ spec:
             defaultMode: 0555
     - name: verify-paused
       container:
-        image: alpine/k8s:1.37.1
+        image: alpine/k8s:1.37.4
         command: [/scripts/verify-paused.sh]
         resources:
           requests:
@@ -161,7 +161,7 @@ spec:
             defaultMode: 0555
     - name: cleanup
       container:
-        image: alpine/k8s:1.37.1
+        image: alpine/k8s:1.37.4
         command: [/scripts/cleanup-restore.sh]
         resources:
           requests:
