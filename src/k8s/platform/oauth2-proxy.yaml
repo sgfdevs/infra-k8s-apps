@@ -19,7 +19,7 @@ spec:
           replicaCount: 2
 
           image:
-            tag: v7.15.5
+            tag: v7.15.6
 
           podDisruptionBudget:
             enabled: true
