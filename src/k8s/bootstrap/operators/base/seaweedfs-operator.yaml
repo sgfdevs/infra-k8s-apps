@@ -10,11 +10,11 @@ spec:
   source:
     chart: seaweedfs-operator
     repoURL: https://seaweedfs.github.io/seaweedfs-operator/
-    targetRevision: 0.1.45
+    targetRevision: 0.2.2
     helm:
       values: |
         image:
-          tag: 1.0.42
+          tag: 1.0.49
   destination:
     server: https://kubernetes.default.svc
     namespace: seaweedfs-operator
