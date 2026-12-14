@@ -31,7 +31,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       initContainers:
         - name: initialize-data
-          image: busybox:1.37.0
+          image: busybox:1.38.0
           securityContext:
             runAsNonRoot: true
             runAsUser: 1654
