@@ -23,7 +23,7 @@ spec:
         has(object.metadata.annotations) &&
         "infra.sgf.dev/manager-cpu-request" in object.metadata.annotations &&
         object.spec.containers.exists(c, c.name == "manager")
-  # The chart couples CPU requests and limits. Override only the named Pod request.
+  # The chart sets requests equal to limits. Keep CPU-only annotations working during rollout.
   mutations:
     - patchType: ApplyConfiguration
       applyConfiguration:
@@ -33,9 +33,12 @@ spec:
               containers: [Object.spec.containers{
                 name: "manager",
                 resources: Object.spec.containers.resources{
-                  requests: {
-                    "cpu": object.metadata.annotations["infra.sgf.dev/manager-cpu-request"]
-                  }
+                  requests: "infra.sgf.dev/manager-memory-request" in object.metadata.annotations
+                    ? {
+                        "cpu": object.metadata.annotations["infra.sgf.dev/manager-cpu-request"],
+                        "memory": object.metadata.annotations["infra.sgf.dev/manager-memory-request"]
+                      }
+                    : {"cpu": object.metadata.annotations["infra.sgf.dev/manager-cpu-request"]}
                 }
               }]
             }
