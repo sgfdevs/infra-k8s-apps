@@ -54,7 +54,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/componentSpecs/0/resources/requests/memory
-        value: 1Gi
+        value: 768Mi
       - op: replace
         path: /spec/componentSpecs/0/resources/limits/memory
         value: 2Gi
