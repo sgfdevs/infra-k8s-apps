@@ -10,7 +10,7 @@ spec:
   source:
     chart: opentelemetry-operator
     repoURL: https://open-telemetry.github.io/opentelemetry-helm-charts
-    targetRevision: 0.131.0
+    targetRevision: 0.132.0
     helm:
       values: |
           replicaCount: 2
