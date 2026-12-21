@@ -100,7 +100,7 @@ spec:
               readOnly: true
       containers:
         - name: glitchtip
-          image: glitchtip/glitchtip:7.0.1@sha256:21e73ff06844268d9410c5bf3585fe125452608d1ff88f98d9a0405b9d9d2876
+          image: glitchtip/glitchtip:7.0.2@sha256:274526c96b3d22b15f3895dd23072617a3b78ba10cd56b2bc0b9aacfd4ddef5c
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
