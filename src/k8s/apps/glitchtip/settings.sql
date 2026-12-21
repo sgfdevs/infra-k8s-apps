@@ -19,8 +19,14 @@ WHEN MATCHED AND actual.name IS DISTINCT FROM desired.name THEN
 WHEN NOT MATCHED THEN INSERT (
     name, slug, is_active, created, modified, is_accepting_events,
     open_membership, scrub_ip_addresses, event_throttle_rate,
-    stripe_customer_id, is_deleted, metered_billing_enabled, overage_spend_cap_cents
-) VALUES (desired.name, desired.slug, true, NOW(), NOW(), true, true, true, 0, '', false, false, 0);
+    stripe_customer_id, is_deleted, metered_billing_enabled, overage_spend_cap_cents,
+    overage_last_reported_units, overage_cycle_quota
+) VALUES (
+    desired.name, desired.slug, true, NOW(), NOW(), true,
+    true, true, 0,
+    '', false, false, 0,
+    0, 0
+);
 
 MERGE INTO socialaccount_socialapp AS actual
 USING jsonb_populate_record(NULL::socialaccount_socialapp,
