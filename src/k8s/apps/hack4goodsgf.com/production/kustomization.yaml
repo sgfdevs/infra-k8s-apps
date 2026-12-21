@@ -16,7 +16,7 @@ labels:
     includeSelectors: true
 images:
   - name: ghcr.io/sgfdevs/hack4goodsgf.com
-    newTag: 1.2.8
+    newTag: 1.2.10
 # PDB selectors must use the operator's cluster label, not the environment label.
 replacements:
   - source:
