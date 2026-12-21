@@ -4,7 +4,7 @@ metadata:
   name: seaweedfs
   namespace: seaweedfs
 spec:
-  image: chrislusf/seaweedfs:4.57
+  image: chrislusf/seaweedfs:4.58
   imagePullPolicy: IfNotPresent
   pvReclaimPolicy: Retain
   volumeServerDiskCount: 1
