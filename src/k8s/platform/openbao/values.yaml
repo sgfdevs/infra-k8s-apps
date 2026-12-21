@@ -4,7 +4,7 @@ csi:
   enabled: false
 server:
   image:
-    tag: "2.7.3"
+    tag: "2.7.4"
   updateStrategyType: RollingUpdate
   podManagementPolicy: Parallel
   ha:
