@@ -114,7 +114,7 @@ spec:
           - name: image
             value: ""
       container: &control-container
-        image: alpine/k8s:1.37.4
+        image: alpine/k8s:1.38.0
         command: [bash, /scripts/migration-control.sh]
         args: ["{{inputs.parameters.operation}}", "{{inputs.parameters.image}}"]
         env:
@@ -220,7 +220,7 @@ spec:
                   - {name: tmp, mountPath: /tmp}
                   - {name: scripts, mountPath: /scripts, readOnly: true}
               - name: mysql
-                image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+                image: mysql:8.4@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
                 command: [sleep, "7200"]
                 env:
                   - name: WORDPRESS_DB_HOST
