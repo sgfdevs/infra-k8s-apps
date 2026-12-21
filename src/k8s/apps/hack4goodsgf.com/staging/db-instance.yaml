@@ -1,4 +1,4 @@
-apiVersion: kinda.rocks/v1beta1
+apiVersion: kinda.rocks/v1
 kind: DbInstance
 metadata:
   name: hack4goodsgf-staging-mysql
@@ -6,9 +6,21 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   engine: mysql
-  adminSecretRef:
-    Name: hack4goodsgf-mysql-mysql-account-root
-    Namespace: hack4goodsgf-com-staging
-  generic:
-    host: hack4goodsgf-mysql-mysql.hack4goodsgf-com-staging.svc.cluster.local
-    port: 3306
+  auth:
+    username:
+      valueFrom:
+        secret:
+          namespace: hack4goodsgf-com-staging
+          name: hack4goodsgf-mysql-mysql-account-root
+          key: username
+    password:
+      valueFrom:
+        secret:
+          namespace: hack4goodsgf-com-staging
+          name: hack4goodsgf-mysql-mysql-account-root
+          key: password
+  endpoint:
+    host:
+      value: hack4goodsgf-mysql-mysql.hack4goodsgf-com-staging.svc.cluster.local
+    port:
+      value: "3306"

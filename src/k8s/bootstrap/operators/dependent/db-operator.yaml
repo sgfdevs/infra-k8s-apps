@@ -10,7 +10,7 @@ spec:
   source:
     chart: db-operator
     repoURL: https://db-operator.github.io/charts
-    targetRevision: 3.17.0
+    targetRevision: 4.3.0
     helm:
       values: |
         crds:
@@ -32,4 +32,3 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      - ServerSideApply=true

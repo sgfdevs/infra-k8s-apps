@@ -7,5 +7,5 @@ patch: |-
     path: /metadata/namespace
 target:
   group: kinda.rocks
-  version: v1beta1
+  version: v1
   kind: DbInstance

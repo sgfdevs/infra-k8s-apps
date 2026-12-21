@@ -1,4 +1,4 @@
-apiVersion: kinda.rocks/v1beta1
+apiVersion: kinda.rocks/v1
 kind: DbInstance
 metadata:
   name: healthiermo-mysql
@@ -6,12 +6,24 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   engine: mysql
-  adminSecretRef:
-    Name: healthiermo-mysql-mysql-account-root
-    Namespace: healthiermo
-  generic:
-    host: healthiermo-mysql-mysql.healthiermo.svc.cluster.local
-    port: 3306
+  auth:
+    username:
+      valueFrom:
+        secret:
+          namespace: healthiermo
+          name: healthiermo-mysql-mysql-account-root
+          key: username
+    password:
+      valueFrom:
+        secret:
+          namespace: healthiermo
+          name: healthiermo-mysql-mysql-account-root
+          key: password
+  endpoint:
+    host:
+      value: healthiermo-mysql-mysql.healthiermo.svc.cluster.local
+    port:
+      value: "3306"
 ---
 apiVersion: kinda.rocks/v1beta1
 kind: Database
