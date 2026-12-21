@@ -21,7 +21,7 @@ spec:
   templates:
     - name: resume
       container:
-        image: alpine/k8s:1.37.4
+        image: alpine/k8s:1.38.0
         command: [sh, -ec]
         args:
           - |
