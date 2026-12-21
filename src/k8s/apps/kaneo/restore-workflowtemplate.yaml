@@ -111,7 +111,7 @@ spec:
             defaultMode: 0555
     - name: validate-archive
       container:
-        image: ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie
+        image: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
         command: [sh, -ec, 'test -s /restore/kaneo.dump; pg_restore --list /restore/kaneo.dump >/dev/null']
         resources:
           requests:
@@ -164,7 +164,7 @@ spec:
             defaultMode: 0555
     - name: restore-database
       container:
-        image: ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie
+        image: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
         command: [/scripts/restore-database.sh]
         env:
           - name: PGHOST
