@@ -28,13 +28,37 @@ spec:
                 --dbuser="$WORDPRESS_DB_USER" \
                 --dbpass="$WORDPRESS_DB_PASSWORD" \
                 --dbhost="$WORDPRESS_DB_HOST" \
+                --dbprefix="$WORDPRESS_TABLE_PREFIX" \
                 --skip-check \
                 --skip-salts \
                 --force
 
               for attempt in $(seq 1 120); do
                 if wp core is-installed 2>/dev/null; then
-                  echo "WordPress is already installed"
+                  current=$(wp option get db_version)
+                  target=$(php -r 'require "wp-includes/version.php"; echo $wp_db_version;')
+                  if ! [ "$current" -le "$target" ]; then
+                    echo "Refusing WordPress schema downgrade: database=$current image=$target" >&2
+                    exit 1
+                  fi
+
+                  wp core update-db
+                  if [ "$(wp option get db_version)" != "$target" ]; then
+                    echo "WordPress schema did not reach $target" >&2
+                    exit 1
+                  fi
+
+                  # This job lacks the site's Redis drop-in. Invalidate option keys even
+                  # on retries where the schema upgrade already committed.
+                  php -r '
+                    $redis = new Redis();
+                    $redis->connect(getenv("WORDPRESS_REDIS_HOST"), 6379, 5);
+                    $redis->auth(getenv("WORDPRESS_REDIS_PASSWORD"));
+                    $prefix = trim(getenv("WORDPRESS_TABLE_PREFIX"), "_-:$") . ":options:";
+                    if ($redis->del($prefix . "alloptions", $prefix . "notoptions", $prefix . "db_version") === false) {
+                        throw new RuntimeException("Could not invalidate WordPress options in Redis");
+                    }
+                  '
                   exit 0
                 fi
 
@@ -65,6 +89,21 @@ spec:
                 configMapKeyRef:
                   name: hack4goodsgf
                   key: WORDPRESS_HOME
+            - name: WORDPRESS_TABLE_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: hack4goodsgf
+                  key: WORDPRESS_TABLE_PREFIX
+            - name: WORDPRESS_REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: hack4goodsgf
+                  key: WORDPRESS_REDIS_HOST
+            - name: WORDPRESS_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hack4goodsgf-redis-account-default
+                  key: password
             - name: WORDPRESS_DB_HOST
               value: hack4goodsgf-mysql-mysql:3306
             - name: WORDPRESS_DB_NAME
