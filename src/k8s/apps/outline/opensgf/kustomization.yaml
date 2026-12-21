@@ -6,24 +6,6 @@ resources:
   - namespace.yaml
 patches:
   - target:
-      group: postgresql.cnpg.io
-      version: v1
-      kind: Cluster
-      name: outline-db
-    patch: |-
-      - op: replace
-        path: /spec/imageName
-        value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
-  - target:
-      group: k8up.io
-      version: v1
-      kind: PreBackupPod
-      name: outline-backup
-    patch: |-
-      - op: replace
-        path: /spec/pod/spec/containers/0/image
-        value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
-  - target:
       group: k8up.io
       version: v1
       kind: Schedule
@@ -72,9 +54,6 @@ patches:
       kind: WorkflowTemplate
       name: outline-restore
     patch: |-
-      - op: replace
-        path: /spec/templates/5/container/image
-        value: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
       - op: replace
         path: /spec/templates/2/container/env/1/value
         value: s3:https://s3.us-east-005.backblazeb2.com/sgfdevs-on-prem-k3s-backups/outline-opensgf
