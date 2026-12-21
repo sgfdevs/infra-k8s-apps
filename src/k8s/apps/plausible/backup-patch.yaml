@@ -11,7 +11,7 @@
   path: /spec/backupCommand
   value: >-
     sh -ec '
-      apk add --no-cache postgresql18-client tar >/dev/null;
+      apk add --no-cache postgresql19-client tar >/dev/null;
       staging=$(mktemp -d);
       trap "rm -rf $staging" EXIT;
       pg_dump \
