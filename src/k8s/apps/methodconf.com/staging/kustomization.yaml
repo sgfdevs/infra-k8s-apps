@@ -17,7 +17,7 @@ labels:
     app.kubernetes.io/instance: staging
 images:
 - name: ghcr.io/sgfdevs/cms.methodconf.com
-  newTag: 1.4.0
+  newTag: 1.4.1
 - name: ghcr.io/sgfdevs/methodconf.com
   newTag: 1.5.3
 patches:
