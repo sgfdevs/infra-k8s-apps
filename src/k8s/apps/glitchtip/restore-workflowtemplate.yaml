@@ -178,7 +178,7 @@ spec:
             readOnly: true
     - name: restore-database
       container:
-        image: ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie
+        image: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie
         command: [/scripts/restore-database.sh]
         env:
           - name: PGHOST

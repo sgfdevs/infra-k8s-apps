@@ -11,7 +11,7 @@
   path: /spec/backupCommand
   value: >-
     sh -ec '
-      apk add --no-cache postgresql18-client aws-cli tar >/dev/null;
+      apk add --no-cache postgresql19-client aws-cli tar >/dev/null;
       staging=$(mktemp -d);
       trap "rm -rf $staging" EXIT;
       mkdir -p "$staging/uploads";

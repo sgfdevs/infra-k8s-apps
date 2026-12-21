@@ -149,7 +149,14 @@ data:
     set -eu
 
     test -s /restore/glitchtip.dump
-    pg_restore --list /restore/glitchtip.dump >/dev/null
+    toc=$(mktemp)
+    trap 'rm -f "$toc"' EXIT
+    pg_restore --list /restore/glitchtip.dump > "$toc"
+    # pg_upgrade can leave pg_trgm owned by postgres. Keep it and its comment if we cannot drop it.
+    keep_trgm=$(psql -XAt --set=ON_ERROR_STOP=1 --command="SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm' AND NOT pg_has_role(extowner, 'USAGE');")
+    if [ "$keep_trgm" = 1 ]; then
+      sed -i -E '/^[0-9]+; [0-9]+ [0-9]+ (EXTENSION -|COMMENT - EXTENSION) pg_trgm[[:space:]]*$/d' "$toc"
+    fi
     psql --set=ON_ERROR_STOP=1 <<'SQL'
     SELECT pg_terminate_backend(pid)
     FROM pg_stat_activity
@@ -157,7 +164,7 @@ data:
       AND usename = current_user
       AND pid <> pg_backend_pid();
     SQL
-    pg_restore --clean --if-exists --single-transaction --exit-on-error --no-owner --no-privileges --dbname=glitchtip /restore/glitchtip.dump
+    pg_restore --use-list="$toc" --clean --if-exists --single-transaction --exit-on-error --no-owner --no-privileges --dbname=glitchtip /restore/glitchtip.dump
     table_count=$(psql --tuples-only --no-align --command="SELECT count(*) FROM pg_catalog.pg_tables WHERE schemaname = 'public';")
     if [ "$table_count" -eq 0 ]; then
       echo "Restored database contains no public tables." >&2
