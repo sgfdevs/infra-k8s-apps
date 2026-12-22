@@ -10,7 +10,7 @@ spec:
   source:
     chart: db-operator
     repoURL: https://db-operator.github.io/charts
-    targetRevision: 4.3.0
+    targetRevision: 4.4.0
     helm:
       values: |
         crds:
