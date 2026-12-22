@@ -37,6 +37,8 @@ spec:
         app.kubernetes.io/name: plausible-clickhouse
     spec:
       automountServiceAccountToken: false
+      nodeSelector:
+        cpu-microarchitecture: x86-64-v3
       terminationGracePeriodSeconds: 60
       securityContext:
         runAsNonRoot: true
