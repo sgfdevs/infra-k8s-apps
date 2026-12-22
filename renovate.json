@@ -5,6 +5,7 @@
   ],
   "automerge": false,
   "prConcurrentLimit": 10,
+  "prHourlyLimit": 10,
   "argocd": {
     "managerFilePatterns": [
       "/^src\\/k8s\\/.*\\.ya?ml$/"
