@@ -10,11 +10,11 @@ spec:
   source:
     chart: seaweedfs-operator
     repoURL: https://seaweedfs.github.io/seaweedfs-operator/
-    targetRevision: 0.2.3
+    targetRevision: 0.2.4
     helm:
       values: |
         image:
-          tag: 1.0.50
+          tag: 1.0.51
         watchNamespaces:
           - seaweedfs
           - glitchtip
