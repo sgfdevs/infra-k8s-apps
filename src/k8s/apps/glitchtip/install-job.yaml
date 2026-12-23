@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: install
-          image: glitchtip/glitchtip:7.0.2@sha256:274526c96b3d22b15f3895dd23072617a3b78ba10cd56b2bc0b9aacfd4ddef5c
+          image: glitchtip/glitchtip:7.0.3@sha256:c25e1eb4cfdab78e58a9a32e6a91e2ba883151c3424ae82673b275318436150a
           command: [sh, -ec]
           args:
             - ./bin/run-migrate.sh
