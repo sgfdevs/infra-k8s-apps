@@ -31,7 +31,7 @@ server:
       readOnly: true
   extraInitContainers:
     - name: fetch-unseal-key
-      image: amazon/aws-cli:2.44.6
+      image: amazon/aws-cli:2.44.7
       command: ["/bin/sh", "-c"]
       args:
         - |
