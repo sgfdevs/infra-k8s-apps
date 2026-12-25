@@ -121,6 +121,9 @@ spec:
               subPath: examine
             - name: media
               mountPath: /usr/src/main/wwwroot/media
+            # uSync creates temporary template files even when Razor views are compiled.
+            - name: template-files
+              mountPath: /usr/src/main/Views
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -130,4 +133,6 @@ spec:
         - name: runtime-temp
           emptyDir: {}
         - name: media
+          emptyDir: {}
+        - name: template-files
           emptyDir: {}
