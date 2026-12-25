@@ -156,7 +156,7 @@ spec:
             defaultMode: 0555
     - name: restore-uploads
       container:
-        image: amazon/aws-cli:2.44.7
+        image: amazon/aws-cli:2.44.8
         command: [sh, -ec]
         args:
           - aws --endpoint-url "$AWS_S3_ENDPOINT_URL" s3 sync /restore/uploads "s3://$AWS_STORAGE_BUCKET_NAME" --only-show-errors
