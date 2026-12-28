@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: sgf-dev-image-prepuller
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: pull-image
+          image: ghcr.io/sgfdevs/cms.sgf.dev
