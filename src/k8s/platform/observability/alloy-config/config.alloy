@@ -82,7 +82,7 @@ loki.process "parse_logs" {
 	}
 
 	stage.match {
-		selector = `{namespace=~"sgf-dev-(staging|production)"}`
+		selector = `{namespace=~"sgf-dev-(staging|production)", container="cms"}`
 
 		stage.static_labels {
 			values = {
