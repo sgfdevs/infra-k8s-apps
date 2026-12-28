@@ -37,6 +37,20 @@ patches:
     kind: Schedule
     name: app-backup
     version: v1
+- path: cms-deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: sgf-dev
+- path: cms-image-prepuller-patch.yaml
+  target:
+    kind: DaemonSet
+    name: sgf-dev-image-prepuller
+- path: cms-service-patch.yaml
+- path: restore-role-patch.yaml
+  target:
+    kind: Role
+    name: sgf-dev-restore-workflow
+- path: workflow-scripts-patch.yaml
 - path: frontend-deployment-patch.yaml
 - path: environment-patch.yaml
   target:
@@ -62,6 +76,3 @@ patches:
   target:
     kind: Ingress
     name: sgf-dev-media
-replicas:
-- count: 0
-  name: sgf-dev

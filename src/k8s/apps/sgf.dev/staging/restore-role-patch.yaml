@@ -1,0 +1,12 @@
+- op: test
+  path: /rules/0/resources
+  value: ["deployments"]
+- op: replace
+  path: /rules/0/resourceNames/0
+  value: sgf-dev-cms
+- op: test
+  path: /rules/1/resources
+  value: ["deployments/scale"]
+- op: replace
+  path: /rules/1/resourceNames/0
+  value: sgf-dev-cms
