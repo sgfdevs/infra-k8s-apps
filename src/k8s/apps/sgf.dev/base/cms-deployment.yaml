@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sgf-dev
+  name: sgf-dev-cms
   labels:
-    app.kubernetes.io/name: sgf-dev
+    app.kubernetes.io/name: sgf-dev-cms
     app.kubernetes.io/part-of: sgf-dev
   annotations:
     argocd.argoproj.io/sync-wave: "2"
@@ -13,13 +13,13 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: sgf-dev
+      app.kubernetes.io/name: sgf-dev-cms
   template:
     metadata:
       annotations:
         reloader.stakater.com/auto: "true"
       labels:
-        app.kubernetes.io/name: sgf-dev
+        app.kubernetes.io/name: sgf-dev-cms
         app.kubernetes.io/part-of: sgf-dev
     spec:
       hostname: sgf-dev
@@ -53,7 +53,7 @@ spec:
               cpu: 50m
               memory: 32Mi
       containers:
-        - name: sgf-dev
+        - name: cms
           image: ghcr.io/sgfdevs/cms.sgf.dev
           imagePullPolicy: IfNotPresent
           securityContext:
