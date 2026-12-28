@@ -62,3 +62,6 @@ patches:
   target:
     kind: Ingress
     name: sgf-dev-media
+replicas:
+- count: 0
+  name: sgf-dev
