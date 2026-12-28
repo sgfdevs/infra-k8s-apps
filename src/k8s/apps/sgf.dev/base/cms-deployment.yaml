@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/name: sgf-dev
     app.kubernetes.io/part-of: sgf-dev
   annotations:
-    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-wave: "2"
 spec:
   replicas: 1
   strategy:
@@ -54,7 +54,7 @@ spec:
               memory: 32Mi
       containers:
         - name: sgf-dev
-          image: ghcr.io/sgfdevs/sgf.dev:latest
+          image: ghcr.io/sgfdevs/cms.sgf.dev
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsNonRoot: true
@@ -69,6 +69,8 @@ spec:
             - secretRef:
                 name: sgf-dev
           env:
+            - name: Umbraco__CMS__DeliveryApi__Enabled
+              value: "true"
             - name: Umbraco__CMS__Hosting__MachineIdentifier
               value: sgf-dev
             - name: Umbraco__CMS__Unattended__UpgradeUnattended

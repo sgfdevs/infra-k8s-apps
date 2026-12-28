@@ -1,0 +1,12 @@
+- op: add
+  path: /metadata/annotations/traefik.ingress.kubernetes.io~1router.middlewares
+  value: sgf-dev-staging-sgf-dev-https-redirect@kubernetescrd
+- op: add
+  path: /spec/tls
+  value:
+    - hosts:
+        - cms-staging.sgf.dev
+      secretName: sgf-dev-tls
+- op: replace
+  path: /spec/rules/0/host
+  value: cms-staging.sgf.dev

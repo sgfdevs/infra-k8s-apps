@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: pull-image
-          image: ghcr.io/sgfdevs/sgf.dev:latest
+          image: ghcr.io/sgfdevs/cms.sgf.dev
           imagePullPolicy: IfNotPresent
           command: [dotnet, --info]
           securityContext:

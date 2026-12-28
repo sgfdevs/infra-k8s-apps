@@ -1,0 +1,11 @@
+- op: add
+  path: /metadata/annotations
+  value:
+    traefik.ingress.kubernetes.io/router.middlewares: sgf-dev-production-sgf-dev-https-redirect@kubernetescrd,sgf-dev-production-sgf-dev-media-path@kubernetescrd
+- op: replace
+  path: /spec/tls/0/hosts
+  value:
+    - media.sgf.dev
+- op: replace
+  path: /spec/rules/0/host
+  value: media.sgf.dev
