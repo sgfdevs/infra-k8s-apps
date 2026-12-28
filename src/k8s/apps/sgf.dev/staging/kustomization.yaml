@@ -13,7 +13,7 @@ labels:
     app.kubernetes.io/instance: staging
 images:
 - name: ghcr.io/sgfdevs/cms.sgf.dev
-  newTag: 1.0.1
+  newTag: 1.1.0
 - name: ghcr.io/sgfdevs/sgf.dev
   newTag: 2.1.0
 patches:
