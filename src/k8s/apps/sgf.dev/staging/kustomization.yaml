@@ -41,7 +41,7 @@ patches:
   target:
     group: apps
     kind: Deployment
-    labelSelector: app.kubernetes.io/part-of=sgf-dev
+    name: sgf-dev
     version: v1
 - path: environment-patch.yaml
   target:

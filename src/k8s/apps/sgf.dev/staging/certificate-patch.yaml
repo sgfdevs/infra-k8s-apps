@@ -2,4 +2,5 @@
   path: /spec/dnsNames
   value:
     - staging.sgf.dev
+    - cms-staging.sgf.dev
     - media-staging.sgf.dev
