@@ -1,3 +1,16 @@
-- op: replace
-  path: /spec/replicas
-  value: 1
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sgf-dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: sgf-dev
+          image: ghcr.io/sgfdevs/cms.sgf.dev
+          env:
+            - name: Umbraco__CMS__DeliveryApi__Enabled
+              value: "true"

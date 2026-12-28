@@ -8,3 +8,9 @@
 - op: replace
   path: /spec/rules/0/host
   value: www.sgf.dev
+- op: replace
+  path: /spec/rules/0/http/paths/0/backend/service/name
+  value: sgf-dev-frontend
+- op: add
+  path: /metadata/annotations/argocd.argoproj.io~1sync-wave
+  value: "1"
