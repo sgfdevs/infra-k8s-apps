@@ -4,15 +4,10 @@ metadata:
   name: sgf-dev-cms
   annotations:
     argocd.argoproj.io/sync-wave: "3"
-    traefik.ingress.kubernetes.io/router.middlewares: sgf-dev-staging-sgf-dev-https-redirect@kubernetescrd
 spec:
   ingressClassName: traefik
-  tls:
-    - hosts:
-        - cms-staging.sgf.dev
-      secretName: sgf-dev-tls
   rules:
-    - host: cms-staging.sgf.dev
+    - host: sgf.dev.invalid
       http:
         paths:
           - path: /

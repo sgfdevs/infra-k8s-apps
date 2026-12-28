@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sgf-dev-frontend
+spec:
+  template:
+    spec:
+      containers:
+        - name: frontend
+          env:
+            - name: ORIGIN
+              value: https://staging.sgf.dev
+            - name: CMS_URL
+            - name: CMS_BACKOFFICE_URL
+              value: https://cms-staging.sgf.dev/umbraco
+            - name: SEARCH_INDEXING_ENABLED
+              value: "false"

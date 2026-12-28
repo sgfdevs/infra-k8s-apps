@@ -11,3 +11,15 @@ spec:
     - name: http
       port: 80
       targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sgf-dev-frontend
+spec:
+  selector:
+    app.kubernetes.io/name: sgf-dev-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

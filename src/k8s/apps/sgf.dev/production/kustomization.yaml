@@ -7,11 +7,7 @@ resources:
 - namespace.yaml
 - backup-serviceaccount.yaml
 - externalsecret-backup-credentials.yaml
-- frontend.yaml
 - cms-certificate.yaml
-- cms-ingress.yaml
-- media-ingress.yaml
-- media-path-middleware.yaml
 - middleware-www-redirect.yaml
 - apex-ingress.yaml
 labels:
@@ -44,13 +40,7 @@ patches:
     kind: Schedule
     name: app-backup
     version: v1
-- path: cms-prepuller-patch.yaml
-- path: deployment-patch.yaml
-  target:
-    group: apps
-    kind: Deployment
-    name: sgf-dev
-    version: v1
+- path: frontend-deployment-patch.yaml
 - path: environment-patch.yaml
   target:
     kind: SecretStore
@@ -67,3 +57,11 @@ patches:
   target:
     kind: Ingress
     name: sgf-dev
+- path: cms-ingress-patch.yaml
+  target:
+    kind: Ingress
+    name: sgf-dev-cms
+- path: media-ingress-patch.yaml
+  target:
+    kind: Ingress
+    name: sgf-dev-media

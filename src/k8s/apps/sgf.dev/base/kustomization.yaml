@@ -6,12 +6,16 @@ resources:
   - external-secret.yaml
   - configmap.yaml
   - pvc.yaml
-  - image-prepuller.yaml
-  - deployment.yaml
-  - service.yaml
+  - cms-image-prepuller.yaml
+  - cms-deployment.yaml
+  - frontend-deployment.yaml
+  - services.yaml
   - middleware-https-redirect.yaml
+  - media-path-middleware.yaml
   - certificate.yaml
   - ingress.yaml
+  - cms-ingress.yaml
+  - media-ingress.yaml
   - workflow-rbac.yaml
   - workflow-scripts.yaml
   - backup-workflowtemplate.yaml
