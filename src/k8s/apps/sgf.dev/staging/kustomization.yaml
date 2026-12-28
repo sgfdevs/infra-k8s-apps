@@ -4,6 +4,8 @@ namespace: sgf-dev-staging
 resources:
 - ../base
 - ../../../platform/services/backup-base
+- frontend.yaml
+- cms-ingress.yaml
 - media-ingress.yaml
 - media-path-middleware.yaml
 - namespace.yaml
@@ -14,8 +16,10 @@ labels:
   pairs:
     app.kubernetes.io/instance: staging
 images:
+- name: ghcr.io/sgfdevs/cms.sgf.dev
+  newTag: 1.0.0
 - name: ghcr.io/sgfdevs/sgf.dev
-  newTag: 1.21.0
+  newTag: 2.0.1
 patches:
 - patch: |-
     apiVersion: v1
@@ -37,6 +41,7 @@ patches:
     kind: Schedule
     name: app-backup
     version: v1
+- path: cms-prepuller-patch.yaml
 - path: deployment-patch.yaml
   target:
     group: apps

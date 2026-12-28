@@ -2,6 +2,8 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: sgf-dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
 data:
   Sentry__Environment: staging
   Umbraco__Storage__AWSS3__Media__BucketName: sgfdevs-sgf-dev-staging-media
@@ -10,6 +12,7 @@ data:
   SGFDevs__Site__SearchIndexingEnabled: "false"
   Umbraco__CMS__Global__Smtp__From: Sgf Devs <website-staging@sgf.dev>
   Umbraco__CMS__Imaging__Cache__BrowserMaxAge: "365.00:00:00"
-  Umbraco__CMS__WebRouting__UmbracoApplicationUrl: https://staging.sgf.dev
+  SGFDevs__Site__PublicOrigin: https://staging.sgf.dev
+  Umbraco__CMS__WebRouting__UmbracoApplicationUrl: https://cms-staging.sgf.dev
   Umbraco__Storage__Cdn__RemoveMediaFromPath: "true"
   Umbraco__Storage__Cdn__Url: https://media-staging.sgf.dev/
