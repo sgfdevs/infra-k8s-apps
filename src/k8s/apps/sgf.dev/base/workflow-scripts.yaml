@@ -55,19 +55,19 @@ data:
       exit 1
     fi
 
-    original=$(kubectl get deployment sgf-dev -o jsonpath='{.metadata.annotations.restore\.sgf\.dev/original-replicas}')
+    original=$(kubectl get deployment sgf-dev-cms -o jsonpath='{.metadata.annotations.restore\.sgf\.dev/original-replicas}')
     if [ -n "$original" ]; then
-      echo "$TARGET_NAMESPACE/sgf-dev has stale restore state; cleanup is required." >&2
+      echo "$TARGET_NAMESPACE/sgf-dev-cms has stale restore state; cleanup is required." >&2
       exit 1
     fi
-    replicas=$(kubectl get deployment sgf-dev -o jsonpath='{.spec.replicas}')
-    kubectl annotate deployment sgf-dev restore.sgf.dev/original-replicas="$replicas" --overwrite
+    replicas=$(kubectl get deployment sgf-dev-cms -o jsonpath='{.spec.replicas}')
+    kubectl annotate deployment sgf-dev-cms restore.sgf.dev/original-replicas="$replicas" --overwrite
 
     kubectl -n argocd patch application "$TARGET_NAMESPACE" --type=merge -p '{"metadata":{"annotations":{"argocd.argoproj.io/skip-reconcile":"true","restore.sgf.dev/managed":"true"}},"spec":{"syncPolicy":{"automated":{"selfHeal":false}}}}'
-    kubectl scale deployment sgf-dev --replicas=0
-    pods=$(kubectl get pods -l app.kubernetes.io/name=sgf-dev -o name)
+    kubectl scale deployment sgf-dev-cms --replicas=0
+    pods=$(kubectl get pods -l app.kubernetes.io/name=sgf-dev-cms -o name)
     if [ -n "$pods" ]; then
-      kubectl wait --for=delete pod -l app.kubernetes.io/name=sgf-dev --timeout=180s
+      kubectl wait --for=delete pod -l app.kubernetes.io/name=sgf-dev-cms --timeout=180s
     fi
     echo "$TARGET_NAMESPACE is paused and scaled to zero."
 
@@ -77,13 +77,13 @@ data:
 
     apk add --no-cache jq kubectl restic sqlite >/dev/null
 
-    replicas=$(kubectl get deployment sgf-dev -o jsonpath='{.spec.replicas}')
+    replicas=$(kubectl get deployment sgf-dev-cms -o jsonpath='{.spec.replicas}')
     if [ "$replicas" != 0 ]; then
-      echo "$TARGET_NAMESPACE/sgf-dev was not scaled to zero by restore preparation." >&2
+      echo "$TARGET_NAMESPACE/sgf-dev-cms was not scaled to zero by restore preparation." >&2
       exit 1
     fi
 
-    pods=$(kubectl get pods -l app.kubernetes.io/name=sgf-dev -o name)
+    pods=$(kubectl get pods -l app.kubernetes.io/name=sgf-dev-cms -o name)
     if [ -n "$pods" ]; then
       echo "Application pods still exist in $TARGET_NAMESPACE:" >&2
       echo "$pods" >&2
@@ -151,15 +151,15 @@ data:
 
     apk add --no-cache kubectl >/dev/null
 
-    original=$(kubectl get deployment sgf-dev -o jsonpath='{.metadata.annotations.restore\.sgf\.dev/original-replicas}')
+    original=$(kubectl get deployment sgf-dev-cms -o jsonpath='{.metadata.annotations.restore\.sgf\.dev/original-replicas}')
     case "$original" in
       "") ;;
       *[!0-9]*) echo "Invalid saved replica count: $original" >&2; exit 1 ;;
     esac
 
     if [ -n "$original" ]; then
-      kubectl scale deployment sgf-dev --replicas="$original"
-      kubectl annotate deployment sgf-dev restore.sgf.dev/original-replicas-
+      kubectl scale deployment sgf-dev-cms --replicas="$original"
+      kubectl annotate deployment sgf-dev-cms restore.sgf.dev/original-replicas-
     fi
 
     managed=$(kubectl -n argocd get application "$TARGET_NAMESPACE" -o jsonpath='{.metadata.annotations.restore\.sgf\.dev/managed}')

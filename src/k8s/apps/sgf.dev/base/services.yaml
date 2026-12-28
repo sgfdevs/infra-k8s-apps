@@ -3,10 +3,10 @@ kind: Service
 metadata:
   name: sgf-dev
   labels:
-    app.kubernetes.io/name: sgf-dev
+    app.kubernetes.io/name: sgf-dev-cms
 spec:
   selector:
-    app.kubernetes.io/name: sgf-dev
+    app.kubernetes.io/name: sgf-dev-cms
   ports:
     - name: http
       port: 80
