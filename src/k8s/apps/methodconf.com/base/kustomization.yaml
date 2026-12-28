@@ -10,6 +10,9 @@ resources:
   - cms-deployment.yaml
   - frontend-deployment.yaml
   - services.yaml
+  - certificate.yaml
+  - middleware-https-redirect.yaml
+  - ingresses.yaml
   - frontend-pdb.yaml
   - workflow-rbac.yaml
   - workflow-scripts.yaml

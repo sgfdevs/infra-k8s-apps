@@ -7,11 +7,7 @@ resources:
 - namespace.yaml
 - backup-serviceaccount.yaml
 - externalsecret-backup-credentials.yaml
-- ingresses.yaml
-- media-ingress.yaml
 - apex-ingress.yaml
-- certificate.yaml
-- middleware-https-redirect.yaml
 - middleware-www-redirect.yaml
 - ingressroute-links-redirect.yaml
 - middleware-links-redirect.yaml
@@ -34,6 +30,54 @@ patches:
       annotations:
         infra.sgf.dev/aws-role-arn: "arn:aws:iam::${SGFDEVS_AWS_ACCOUNT_ID}:role/sgfdevs-k3s/sgfdevs-k3s-methodconf-production"
 - path: configmaps-patch.yaml
+- patch: |-
+    - op: add
+      path: /spec/dnsNames
+      value:
+        - methodconf.com
+        - www.methodconf.com
+        - cms.methodconf.com
+        - media.methodconf.com
+  target:
+    kind: Certificate
+    name: methodconf-tls
+- patch: |-
+    - op: replace
+      path: /metadata/annotations/traefik.ingress.kubernetes.io~1router.middlewares
+      value: methodconf-com-production-methodconf-https-redirect@kubernetescrd
+  target:
+    kind: Ingress
+    name: methodconf-(frontend|cms|media)
+- patch: |-
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: www.methodconf.com
+    - op: replace
+      path: /spec/rules/0/host
+      value: www.methodconf.com
+  target:
+    kind: Ingress
+    name: methodconf-frontend
+- patch: |-
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: cms.methodconf.com
+    - op: replace
+      path: /spec/rules/0/host
+      value: cms.methodconf.com
+  target:
+    kind: Ingress
+    name: methodconf-cms
+- patch: |-
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: media.methodconf.com
+    - op: replace
+      path: /spec/rules/0/host
+      value: media.methodconf.com
+  target:
+    kind: Ingress
+    name: methodconf-media
 - path: environment-patch.yaml
   target:
     kind: SecretStore
