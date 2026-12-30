@@ -6,7 +6,7 @@ metadata:
 spec:
   valuesContent: |-
     image:
-      tag: "3.8.1"
+      tag: "3.8.3"
     deployment:
       replicas: 3
       readinessPath: /healthz
