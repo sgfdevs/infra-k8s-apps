@@ -15,7 +15,7 @@ images:
 - name: ghcr.io/sgfdevs/cms.sgf.dev
   newTag: 1.1.1
 - name: ghcr.io/sgfdevs/sgf.dev
-  newTag: 2.3.1
+  newTag: 2.3.2
 patches:
 - patch: |-
     apiVersion: v1
