@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: migrate
-          image: twentycrm/twenty:v2.77.0@sha256:a41e681d7ecc958840122b70c026d0e2708f82680a6c8ca509418a44cb585765
+          image: twentycrm/twenty:v2.77.3@sha256:06deaf91326da2e81a2fa8098f2a1f8c6deb7414be138276bbb1944df6e6f77b
           command: ["/bin/sh", "-ec"]
           args:
             - |
