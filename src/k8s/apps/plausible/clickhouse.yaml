@@ -49,7 +49,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: clickhouse
-          image: clickhouse/clickhouse-server:26.12.12.6-alpine@sha256:e1131f72d55d5e62759e9256efab1955c8ddbe5d6580d9df4aa84e87712686fc
+          image: clickhouse/clickhouse-server:26.12.15.4-alpine@sha256:dd6090c60ac826feebc791242d8dd5565944bc8a85cf7be4a3f60385cb994fb0
           command: [clickhouse-server]
           args: [--config-file=/etc/clickhouse-server/config.xml]
           securityContext:
